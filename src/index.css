@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #F9F6F0;
+  --color-foreground: #1A2530;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1A2530;
+  --color-primary: #2B6BF3;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F9F6F0;
+  --color-secondary-foreground: #1A2530;
+  --color-accent: #5B8DEF;
+  --color-accent-foreground: #FFFFFF;
+  --color-destructive: #DC2626;
+  --color-destructive-foreground: #FFFFFF;
+  --color-muted: #F3EFE7;
+  --color-muted-foreground: #4B5563;
+  --color-border: #E5E7EB;
+  --color-input: #E5E7EB;
+  --color-ring: #2B6BF3;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    --vuka-canvas: #F9F6F0;
+    --vuka-surface: #FFFFFF;
+    --vuka-heading: #1A2530;
+    --vuka-ink: #1A2530;
+    --vuka-muted: #4B5563;
+    --vuka-primary: #2B6BF3;
+    --vuka-blue: #2B6BF3;
+    --vuka-periwinkle: #5B8DEF;
+    --vuka-steel: #8CA4D6;
+    --vuka-amber: #F59E0B;
+    --vuka-border: #E5E7EB;
+    --vuka-card-shadow: 0 8px 30px rgba(26, 37, 48, 0.045);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    color: var(--vuka-ink);
+    background-color: var(--vuka-canvas);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--vuka-canvas);
+    color: var(--vuka-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color: var(--vuka-heading);
+  }
+
+  .font-mono-tabular {
+    font-family: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  section {
+    scroll-margin-top: 84px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(91, 141, 239, 0.2);
+    color: #1A2530;
+  }
+}
+
+.hero-dot-grid {
+  background-color: #F9F6F0;
+  background-image: radial-gradient(rgba(26, 37, 48, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.vuka-dot-canvas {
+  background-color: #F9F6F0;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.6), transparent 50%),
+    radial-gradient(circle at 82% 85%, rgba(91, 141, 239, 0.03), transparent 54%),
+    radial-gradient(rgba(26, 37, 48, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Diffused floating drop shadow for cards */
+.vuka-card-shadow {
+  box-shadow: 0 10px 36px rgba(26, 37, 48, 0.04);
+}
+
+@keyframes vuka-wire-flow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.vuka-wire-pulse {
+  stroke-dasharray: 6 6;
+  animation: vuka-wire-flow 0.9s linear infinite;
+}
+
+.vuka-ease {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vuka-wire-pulse {
+    animation: none;
+  }
+}
