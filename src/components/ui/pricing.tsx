@@ -1,13 +1,20 @@
 import { buttonVariants } from "@/src/components/ui/button";
 import { Label } from "@/src/components/ui/label";
 import { Switch } from "@/src/components/ui/switch";
-import { useMediaQuery } from "@/src/hooks/use-media-query";
 import { cn } from "@/src/lib/utils";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Check, Star } from "lucide-react";
 import { useRef, useState } from "react";
 import confetti from "canvas-confetti";
-import NumberFlow from "@number-flow/react";
+
+const formatZarPrice = (value: string) => {
+  const num = Number(value);
+  if (Number.isNaN(num)) return `R${value}`;
+  return `R${new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(num)}`;
+};
 
 export interface PricingPlan {
   name: string;
@@ -38,7 +45,6 @@ export function Pricing({
   description = "Pick the stage your operations need right now — transparent pricing, full ownership, zero surprises.",
 }: PricingProps) {
   const [isStandard, setIsStandard] = useState(true);
-  const isDesktop = useMediaQuery("(min-width: 768px)");
   const switchRef = useRef<HTMLButtonElement>(null);
 
   const handleToggle = (checked: boolean) => {
@@ -108,101 +114,68 @@ export function Pricing({
         </span>
       </div>
 
-      {/* Compact 3D Angled Cards */}
-      <div
-        className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch"
-        style={{ perspective: "1100px" }}
-      >
-        {plans.map((plan, index) => (
-          <motion.div
-            key={plan.name}
-            initial={{ y: 28, opacity: 0 }}
-            whileInView={
-              isDesktop
-                ? {
-                    y: plan.isPopular ? -12 : 0,
-                    opacity: 1,
-                    x: index === 2 ? -14 : index === 0 ? 14 : 0,
-                    scale: index === 0 || index === 2 ? 0.94 : 1.0,
-                  }
-                : { y: 0, opacity: 1 }
-            }
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.85,
-              type: "spring",
-              stiffness: 140,
-              damping: 22,
-              delay: index * 0.08,
-            }}
-            style={
-              isDesktop
-                ? {
-                    transformStyle: "preserve-3d",
-                    transform:
-                      index === 0
-                        ? "rotateY(6deg)"
-                        : index === 2
-                          ? "rotateY(-6deg)"
-                          : "none",
-                  }
-                : undefined
-            }
-            className={cn(
-              "rounded-2xl p-5 bg-white text-center flex flex-col justify-between relative transition-shadow duration-300",
-              plan.isPopular
-                ? "border border-[#BFDBFE] ring-2 ring-[#5B8DEF]/25 shadow-[0_16px_42px_rgba(91,141,239,0.11)] z-10"
-                : "border border-[#E5E7EB]/75 shadow-[0_10px_34px_rgba(26,37,48,0.04)] hover:border-[#BFDBFE] z-0",
-              !plan.isPopular && "md:mt-3",
-              index === 0 && "md:origin-right",
-              index === 2 && "md:origin-left"
-            )}
-          >
-            {plan.isPopular && (
-              <div className="absolute -top-3 right-4 bg-[#F59E0B] text-white py-0.5 px-2.5 rounded-lg flex items-center gap-1 shadow-[0_4px_12px_rgba(245,158,11,0.28)]">
-                <Star className="h-3 w-3 fill-current" />
-                <span className="text-[10px] font-bold tracking-[0.06em] uppercase">
-                  Most Popular
-                </span>
-              </div>
-            )}
+      {/* Balanced 3-Column Offer Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+        {plans.map((plan, index) => {
+          const activeAmount = formatZarPrice(
+            isStandard ? plan.price : plan.yearlyPrice
+          );
 
-            <div className="flex-1 flex flex-col">
-              <p className="font-display text-[13.5px] font-extrabold tracking-[0.02em] text-[#1A2530]">
-                {plan.name}
-              </p>
+          return (
+            <motion.div
+              key={plan.name}
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: index * 0.08,
+              }}
+              className={cn(
+                "rounded-2xl p-6 bg-white text-center flex flex-col justify-between relative transition-all duration-300",
+                plan.isPopular
+                  ? "border border-[#BFDBFE] ring-2 ring-[#5B8DEF]/25 shadow-[0_16px_42px_rgba(91,141,239,0.11)] md:-translate-y-1.5 z-10"
+                  : "border border-[#E5E7EB]/75 shadow-[0_10px_34px_rgba(26,37,48,0.04)] hover:border-[#BFDBFE] z-0"
+              )}
+            >
+              {plan.isPopular && (
+                <div className="absolute -top-3 right-4 bg-[#F59E0B] text-white py-0.5 px-2.5 rounded-lg flex items-center gap-1 shadow-[0_4px_12px_rgba(245,158,11,0.28)]">
+                  <Star className="h-3 w-3 fill-current" />
+                  <span className="text-[10px] font-bold tracking-[0.06em] uppercase">
+                    Most Popular
+                  </span>
+                </div>
+              )}
 
-              <div className="mt-3.5 flex items-baseline justify-center gap-1">
-                {plan.pricePrefix && (
-                  <span className="text-[11px] font-semibold text-[#64748B]">
-                    {plan.pricePrefix}
-                  </span>
-                )}
-                <span className="font-display text-[28px] font-extrabold tracking-[-0.02em] text-[#1A2530]">
-                  <NumberFlow
-                    value={
-                      isStandard ? Number(plan.price) : Number(plan.yearlyPrice)
-                    }
-                    locales="en-US"
-                    prefix="R"
-                    format={{
-                      minimumFractionDigits: 0,
-                      maximumFractionDigits: 0,
-                    }}
-                    transformTiming={{
-                      duration: 450,
-                      easing: "ease-out",
-                    }}
-                    willChange
-                    className="font-mono-tabular"
-                  />
-                </span>
-                {plan.period && (
-                  <span className="text-[11.5px] font-medium text-[#64748B]">
-                    {plan.period}
-                  </span>
-                )}
-              </div>
+              <div className="flex-1 flex flex-col">
+                <p className="font-display text-[14px] font-extrabold tracking-[0.015em] text-[#1A2530]">
+                  {plan.name}
+                </p>
+
+                <div className="mt-3.5 flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5">
+                  {plan.pricePrefix && (
+                    <span className="text-[12px] font-semibold text-[#64748B]">
+                      {plan.pricePrefix}
+                    </span>
+                  )}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={activeAmount}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18 }}
+                      className="font-display font-mono-tabular tabular-nums text-[32px] font-extrabold tracking-[-0.025em] text-[#1A2530] leading-none"
+                    >
+                      {activeAmount}
+                    </motion.span>
+                  </AnimatePresence>
+                  {plan.period && (
+                    <span className="text-[12.5px] font-medium text-[#64748B]">
+                      {plan.period}
+                    </span>
+                  )}
+                </div>
 
               <p className="mt-1 text-[10.5px] font-medium text-[#8CA4D6]">
                 {isStandard ? plan.billingNoteStandard : plan.billingNoteBundled}
@@ -245,8 +218,9 @@ export function Pricing({
                 {plan.buttonText}
               </a>
             </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

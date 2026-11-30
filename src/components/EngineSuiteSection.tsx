@@ -77,7 +77,8 @@ const CASE_STUDY_SERVICES: Service[] = [
     number: '004',
     title: 'IIE Rosebank College',
     subtitle: 'Higher Education · LeadFlow & SupportAI',
-    badge: '2027 · Project',
+    badge: 'Planned · 2027',
+    isPlanned: true,
     logo: (
       <div className="h-11 w-36 rounded-xl bg-white/95 border border-white px-2 flex items-center justify-center overflow-hidden shadow-xs">
         <img
@@ -88,10 +89,12 @@ const CASE_STUDY_SERVICES: Service[] = [
       </div>
     ),
     description:
-      'High volumes of student enquiries across channels made timely follow-ups hard to manage manually.',
+      'High volumes of student enquiries across channels make timely manual follow-ups difficult.',
+    builtLabel: 'Planned Scope',
     built:
-      'Integrated LeadFlow for admissions intake and SupportAI for tracked, responsive student assistance.',
-    result: 'Faster response times so every student enquiry is answered.',
+      'Integrating LeadFlow for admissions intake alongside SupportAI for tracked student assistance.',
+    resultLabel: 'Target Outcome',
+    result: 'Faster response times so every student enquiry gets a timely follow-up.',
     gradient: 'from-amber-50 to-amber-100/80',
   },
 ];

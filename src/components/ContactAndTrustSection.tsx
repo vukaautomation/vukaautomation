@@ -302,18 +302,8 @@ export function ContactAndTrustSection() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#F9F6F0] text-[#1A2530] py-10 border-t border-[#E5E7EB]/65">
+      <footer className="bg-[#F9F6F0] text-[#1A2530] py-9 border-t border-[#E5E7EB]/65">
         <div className="mx-auto max-w-[900px] px-4 text-center">
-          <div className="mb-6 flex justify-center">
-            <div className="inline-flex items-center justify-center h-[62px] px-5 rounded-2xl bg-white border border-[#E5E7EB]/80 shadow-[0_8px_24px_rgba(26,37,48,0.045)]">
-              <img
-                src="/images/vuka-logo.png"
-                alt="Vuka Automation"
-                className="h-12 w-auto object-contain -translate-y-[3px]"
-              />
-            </div>
-          </div>
-
           <SocialTooltip items={VUKA_SOCIAL_LINKS} />
 
           <p className="mt-6 text-[13px] text-[#4A5568]">

@@ -240,9 +240,12 @@ export interface Service {
   title: string;
   subtitle?: string;
   description: string;
+  builtLabel?: string;
   built?: string;
+  resultLabel?: string;
   result?: string;
   badge?: string;
+  isPlanned?: boolean;
   icon?: React.ElementType;
   logo?: React.ReactNode;
   gradient: string;
@@ -277,19 +280,26 @@ const ServiceCard = ({
           : "border-[#E5E7EB]/80 shadow-[0_8px_24px_rgba(26,37,48,0.04)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(26,37,48,0.07)]"
       )}
     >
-      {/* Top Row: Number + Logo / Icon + Optional Badge */}
+      {/* Top Row: Number + Optional Badge */}
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="text-[12px] font-mono-tabular font-semibold text-[#1A2530]/45">
           ( {service.number} )
         </span>
         {service.badge ? (
-          <span className="rounded-full bg-white/80 border border-[#E5E7EB]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#92400E]">
+          <span
+            className={cn(
+              "rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]",
+              service.isPlanned
+                ? "bg-amber-100/90 border-amber-300/80 text-[#92400E]"
+                : "bg-white/80 border-[#E5E7EB]/80 text-[#475569]"
+            )}
+          >
             {service.badge}
           </span>
         ) : null}
       </div>
 
-      {/* Centered / Clean Brand Mark + Title */}
+      {/* Clean Brand Mark + Title */}
       <div className="relative z-10 mt-4 flex flex-col items-start text-left">
         {service.logo ? (
           <div className="mb-3">{service.logo}</div>
@@ -321,18 +331,23 @@ const ServiceCard = ({
         {service.built && (
           <div>
             <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-[0.1em] text-[#5F7392]">
-              What Vuka Built
+              {service.builtLabel ?? "What Vuka Built"}
             </span>
             <p className="text-[13.5px] leading-[1.58] text-[#263240]">{service.built}</p>
           </div>
         )}
       </div>
 
-      {/* Highlighted Result Box at Bottom */}
+      {/* Highlighted Result / Target Outcome Box at Bottom */}
       {service.result && (
         <div className="relative z-10 mt-4 rounded-2xl bg-white/88 backdrop-blur-sm border border-white px-3.5 py-2.5 shadow-[0_4px_14px_rgba(26,37,48,0.04)]">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#047857]">
-            The Result
+          <span
+            className={cn(
+              "block text-[10px] font-bold uppercase tracking-[0.1em]",
+              service.isPlanned ? "text-[#B45309]" : "text-[#047857]"
+            )}
+          >
+            {service.resultLabel ?? "The Result"}
           </span>
           <p className="mt-0.5 text-[13px] font-semibold leading-[1.45] text-[#1A2530]">
             {service.result}
